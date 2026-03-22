@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.env
+.env.*
+*.local
+
+# Private keys — never commit
+*.pem
+*.key
+*.p12
+*.pfx
+id_ed25519
+id_rsa
+
+# Vite
+vite.config.ts.timestamp-*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test output
+coverage/
+
+# Real agent files with live signatures — do not commit
+# (commit only sanitized example .01ai files)
+# Uncomment to exclude all agent files:
+# *.01ai
+# *.01bundle

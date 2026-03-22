@@ -1,0 +1,416 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── КРЕМ Palette ─────────────────────────────────────────────────
+   КРЕМ-1 #F2F2F2 · КРЕМ-2 #BFBFBF · КРЕМ-3 #8C8C8C
+   КРЕМ-4 #404040 · КРЕМ-5 #0D0D0D
+───────────────────────────────────────────────────────────────── */
+:root {
+  --shell-bg: radial-gradient(circle at 22% 18%, rgba(242, 242, 242, 0.04), transparent 34%),
+    radial-gradient(circle at 82% 8%, rgba(242, 242, 242, 0.025), transparent 42%),
+    linear-gradient(180deg, #1a1a1a 0%, #0D0D0D 100%);
+  --surface-top: #262626;
+  --surface-bottom: #0D0D0D;
+  --panel-border: rgba(242, 242, 242, 0.12);
+  --panel-bg: linear-gradient(180deg, rgba(242, 242, 242, 0.07), rgba(242, 242, 242, 0.025));
+  --text-main: #F2F2F2;
+  --text-subtle: #BFBFBF;
+  --text-muted: #8C8C8C;
+  --button-top: #404040;
+  --button-bottom: #2a2a2a;
+  --button-hover-top: #4d4d4d;
+  --button-hover-bottom: #383838;
+  --button-border: rgba(242, 242, 242, 0.16);
+  --accent: #BFBFBF;
+  --danger: #ef4444;
+  --drop-hover-border: rgba(191, 191, 191, 0.7);
+  --drop-hover-bg: rgba(191, 191, 191, 0.09);
+  --field-bg: rgba(242, 242, 242, 0.05);
+  --field-border: rgba(242, 242, 242, 0.12);
+  --tone-common: #52525b;
+  --tone-security: #1d4ed8;
+  --tone-engineering: #0369a1;
+  --tone-data: #0f766e;
+  --tone-creative: #7c3aed;
+  --tone-operations: #374151;
+  --tone-product: #b45309;
+  --tone-commercial: #be123c;
+  --tone-research: #5b21b6;
+  --tone-finance: #166534;
+  --tone-legal: #475569;
+  --tone-rare: #0f766e;
+  --tone-epic: #7c3aed;
+  --tone-legendary: #b45309;
+}
+
+.retro-shell[data-skin="paper"] {
+  /* КРЕМ light — КРЕМ-1 surfaces, КРЕМ-5 text */
+  --shell-bg: radial-gradient(circle at 16% 18%, rgba(13, 13, 13, 0.04), transparent 30%),
+    radial-gradient(circle at 82% 14%, rgba(13, 13, 13, 0.025), transparent 44%),
+    linear-gradient(180deg, #F2F2F2 0%, #E0E0E0 100%);
+  --surface-top: #F2F2F2;
+  --surface-bottom: #E5E5E5;
+  --panel-border: rgba(13, 13, 13, 0.16);
+  --panel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(242, 242, 242, 0.6));
+  --text-main: #0D0D0D;
+  --text-subtle: #404040;
+  --text-muted: #8C8C8C;
+  --button-top: #D9D9D9;
+  --button-bottom: #BFBFBF;
+  --button-hover-top: #CCCCCC;
+  --button-hover-bottom: #B3B3B3;
+  --button-border: rgba(13, 13, 13, 0.2);
+  --accent: #0D0D0D;
+  --drop-hover-border: rgba(64, 64, 64, 0.7);
+  --drop-hover-bg: rgba(13, 13, 13, 0.07);
+  --field-bg: rgba(13, 13, 13, 0.05);
+  --field-border: rgba(13, 13, 13, 0.18);
+}
+
+.retro-shell[data-skin="steel"] {
+  /* КРЕМ mid — charcoal midpoint */
+  --shell-bg: radial-gradient(circle at 18% 20%, rgba(191, 191, 191, 0.1), transparent 35%),
+    radial-gradient(circle at 78% 10%, rgba(140, 140, 140, 0.08), transparent 40%),
+    linear-gradient(180deg, #2a2a2a 0%, #181818 100%);
+  --surface-top: #333333;
+  --surface-bottom: #1e1e1e;
+  --panel-border: rgba(191, 191, 191, 0.18);
+  --panel-bg: linear-gradient(180deg, rgba(191, 191, 191, 0.12), rgba(191, 191, 191, 0.04));
+  --text-main: #F2F2F2;
+  --text-subtle: #BFBFBF;
+  --text-muted: #8C8C8C;
+  --button-top: #454545;
+  --button-bottom: #333333;
+  --button-hover-top: #525252;
+  --button-hover-bottom: #404040;
+  --button-border: rgba(191, 191, 191, 0.22);
+  --accent: #BFBFBF;
+  --drop-hover-border: rgba(191, 191, 191, 0.7);
+  --drop-hover-bg: rgba(191, 191, 191, 0.1);
+  --field-bg: rgba(191, 191, 191, 0.07);
+  --field-border: rgba(191, 191, 191, 0.2);
+}
+
+@layer base {
+  html {
+    @apply bg-[#0D0D0D] antialiased;
+  }
+
+  body {
+    @apply min-h-screen;
+    color: var(--text-main);
+    background: var(--shell-bg);
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .retro-shell {
+    background: var(--shell-bg);
+    color: var(--text-main);
+  }
+
+  .retro-topbar {
+    @apply shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_20px_rgba(0,0,0,0.35)];
+    background: linear-gradient(to bottom, var(--surface-top), var(--surface-bottom));
+  }
+
+  .retro-badge {
+    @apply w-9 h-9 rounded-md border text-white font-mono text-sm font-bold flex items-center justify-center;
+    border-color: var(--button-border);
+    background: linear-gradient(to bottom, #3f3f46, #27272a);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .retro-menu-btn {
+    @apply px-3 py-1.5 text-xs font-mono uppercase tracking-wide rounded border;
+    color: var(--text-main);
+    border-color: var(--button-border);
+    background: linear-gradient(to bottom, var(--button-top), var(--button-bottom));
+  }
+
+  .retro-menu-btn:hover {
+    background: linear-gradient(to bottom, var(--button-hover-top), var(--button-hover-bottom));
+  }
+
+  .retro-menu-panel {
+    @apply absolute right-0 mt-2 w-72 rounded border p-1 shadow-xl;
+    border-color: var(--panel-border);
+    background: linear-gradient(to bottom, var(--surface-top), var(--surface-bottom));
+  }
+
+  .retro-menu-item {
+    @apply block w-full text-left px-3 py-2 text-xs rounded;
+    color: var(--text-subtle);
+  }
+
+  .retro-menu-item:hover {
+    background: var(--field-bg);
+  }
+
+  .retro-skin-item {
+    @apply px-2 py-1 rounded border text-[11px] tracking-wide;
+    color: var(--text-subtle);
+    border-color: var(--field-border);
+    background: var(--field-bg);
+  }
+
+  .retro-skin-item.active {
+    color: var(--text-main);
+    border-color: var(--accent);
+    background: linear-gradient(to bottom, var(--button-top), var(--button-bottom));
+  }
+
+  .retro-panel {
+    @apply rounded-xl border p-5 md:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_45px_rgba(0,0,0,0.35)];
+    border-color: var(--panel-border);
+    background: var(--panel-bg);
+  }
+
+  .retro-main-btn {
+    @apply rounded-lg border p-6 text-left transition-all hover:-translate-y-0.5 active:translate-y-0;
+    color: var(--text-main);
+    border-color: var(--button-border);
+    background: linear-gradient(to bottom, var(--button-top), var(--button-bottom));
+  }
+
+  .retro-main-btn:hover {
+    border-color: var(--accent);
+    background: linear-gradient(to bottom, var(--button-hover-top), var(--button-hover-bottom));
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .retro-close-btn {
+    @apply absolute top-3 right-3 w-7 h-7 rounded border font-bold text-sm;
+    border-color: color-mix(in srgb, var(--danger) 50%, transparent);
+    color: color-mix(in srgb, var(--danger) 70%, white);
+    background: color-mix(in srgb, var(--danger) 15%, transparent);
+  }
+
+  .retro-close-btn:hover {
+    background: color-mix(in srgb, var(--danger) 22%, transparent);
+  }
+
+  .retro-dropzone {
+    @apply flex items-center justify-center rounded-lg border-2 border-dashed px-4 py-8 transition-colors;
+    border-color: var(--field-border);
+    background: color-mix(in srgb, var(--surface-bottom) 70%, transparent);
+  }
+
+  .retro-dropzone:hover {
+    border-color: var(--drop-hover-border);
+  }
+
+  .retro-dropzone.dragging {
+    border-color: var(--drop-hover-border);
+    background: var(--drop-hover-bg);
+  }
+
+  .retro-card-stage {
+    perspective: 1200px;
+  }
+
+  .retro-card-stage.holding {
+    transform: scale(1.02);
+    transition: transform 0.1s ease-out;
+  }
+
+  .retro-card-rotator {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+  }
+
+  .retro-card-rotator.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .retro-card-face {
+    backface-visibility: hidden;
+  }
+
+  .retro-card-back {
+    @apply rounded-xl border;
+    border-color: var(--panel-border);
+    background: linear-gradient(to bottom, var(--surface-top), var(--surface-bottom));
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+
+  .retro-modal-overlay {
+    @apply fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm;
+  }
+
+  .retro-modal {
+    @apply w-[92%] max-w-sm rounded-xl border p-5 shadow-2xl;
+    border-color: var(--panel-border);
+    background: linear-gradient(to bottom, var(--surface-top), var(--surface-bottom));
+  }
+
+  .badge-valid {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .badge-invalid {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold bg-red-500/15 text-red-400 border border-red-500/30;
+  }
+
+  .badge-state {
+    @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-mono font-medium bg-brand-500/15 text-brand-300 border border-brand-500/25;
+  }
+
+  .field-label {
+    @apply text-xs font-medium uppercase tracking-wider;
+    color: var(--text-muted);
+  }
+
+  .field-value {
+    @apply text-sm font-mono break-all;
+    color: var(--text-subtle);
+  }
+
+  .card {
+    @apply rounded-xl border p-5;
+    border-color: var(--panel-border);
+    background: color-mix(in srgb, var(--surface-top) 40%, transparent);
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-lg font-medium text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+    color: var(--text-main);
+    background: linear-gradient(to bottom, var(--button-top), var(--button-bottom));
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(to bottom, var(--button-hover-top), var(--button-hover-bottom));
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-lg font-medium text-sm transition-colors border;
+    color: var(--text-subtle);
+    border-color: var(--field-border);
+    background: var(--field-bg);
+  }
+
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--field-bg) 85%, var(--accent) 15%);
+  }
+
+  .input {
+    @apply w-full rounded-lg border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition-colors;
+    color: var(--text-main);
+    border-color: var(--field-border);
+    background: var(--field-bg);
+  }
+
+  .input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .textarea {
+    @apply w-full rounded-lg border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 transition-colors font-mono resize-none;
+    color: var(--text-main);
+    border-color: var(--field-border);
+    background: var(--field-bg);
+  }
+
+  .textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  .textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .text-skin-muted {
+    color: var(--text-muted);
+  }
+
+  .retro-shell .text-gray-100,
+  .retro-shell .text-gray-200,
+  .retro-shell .text-gray-300 {
+    color: var(--text-main) !important;
+  }
+
+  .retro-shell .text-gray-400 {
+    color: var(--text-subtle) !important;
+  }
+
+  .retro-shell .text-gray-500,
+  .retro-shell .text-gray-600 {
+    color: var(--text-muted) !important;
+  }
+
+  .agent-name-banner {
+    @apply text-sm md:text-base font-semibold rounded px-2.5 py-1 tracking-wide uppercase;
+    color: #fff;
+    background: var(--tone-common);
+  }
+
+  .tone-common {
+    background: var(--tone-common);
+  }
+
+  .tone-security {
+    background: var(--tone-security);
+  }
+
+  .tone-engineering {
+    background: var(--tone-engineering);
+  }
+
+  .tone-data {
+    background: var(--tone-data);
+  }
+
+  .tone-creative {
+    background: var(--tone-creative);
+  }
+
+  .tone-operations {
+    background: var(--tone-operations);
+  }
+
+  .tone-product {
+    background: var(--tone-product);
+  }
+
+  .tone-commercial {
+    background: var(--tone-commercial);
+  }
+
+  .tone-research {
+    background: var(--tone-research);
+  }
+
+  .tone-finance {
+    background: var(--tone-finance);
+  }
+
+  .tone-legal {
+    background: var(--tone-legal);
+  }
+
+  .tone-rare {
+    background: var(--tone-rare);
+  }
+
+  .tone-epic {
+    background: var(--tone-epic);
+  }
+
+  .tone-legendary {
+    background: var(--tone-legendary);
+  }
+}
